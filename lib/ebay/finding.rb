@@ -21,16 +21,19 @@ module Ebay
     private
 
     def finding_request(operation, params)
-      url = client.configuration.finding_url
+      config = client.configuration
+      raise ConfigurationError, "app_id is required for the Finding API" if config.app_id.nil? || config.app_id.empty?
+
+      url = config.finding_url
       query = {
         "OPERATION-NAME" => operation,
         "SERVICE-VERSION" => "1.0.0",
-        "SECURITY-APPNAME" => client.configuration.app_id || client.configuration.client_id,
+        "SECURITY-APPNAME" => config.app_id,
         "RESPONSE-DATA-FORMAT" => "JSON",
         "REST-PAYLOAD" => ""
       }.merge(params)
 
-      response = HTTParty.get(url, query: query, timeout: client.configuration.timeout)
+      response = HTTParty.get(url, query: query, timeout: config.timeout)
       handle_finding_response(response, operation)
     end
 

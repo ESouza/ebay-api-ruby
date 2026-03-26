@@ -74,5 +74,18 @@ RSpec.describe Ebay::Finding do
 
       expect { finding.find_items_by_keywords("test") }.to raise_error(Ebay::APIError)
     end
+
+    it "raises ConfigurationError when app_id is missing" do
+      Ebay.reset!
+      Ebay.configure do |c|
+        c.client_id = "test_client_id"
+        c.client_secret = "test_client_secret"
+        c.app_id = nil
+      end
+      stub_oauth_token
+      finding_without_app = described_class.new(Ebay.client)
+
+      expect { finding_without_app.find_items_by_keywords("test") }.to raise_error(Ebay::ConfigurationError, /app_id/)
+    end
   end
 end
