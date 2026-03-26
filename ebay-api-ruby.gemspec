@@ -1,8 +1,10 @@
 # frozen_string_literal: true
 
+require_relative "lib/ebay/version"
+
 Gem::Specification.new do |spec|
   spec.name          = 'ebay-api-ruby'
-  spec.version       = "0.1.0"
+  spec.version       = Ebay::VERSION
   spec.authors       = ['Eduardo Souza']
   spec.email         = ['eduardo@eduardosouza.com']
 
@@ -16,7 +18,7 @@ Gem::Specification.new do |spec|
   spec.metadata['source_code_uri'] = spec.homepage
   spec.metadata['changelog_uri'] = "#{spec.homepage}/blob/main/CHANGELOG.md"
 
-  spec.files = Dir.glob('{lib,spec}/**/*') + %w[README.md LICENSE.txt CHANGELOG.md]
+  spec.files = Dir.glob('lib/**/*') + %w[README.md LICENSE.txt CHANGELOG.md]
   spec.require_paths = ['lib']
 
   spec.add_dependency 'base64', '>= 0.1'
