@@ -1,4 +1,4 @@
-# ebay-api-ruby
+# ebay-api-ruby  [![Gem Version](https://badge.fury.io/rb/ebay-api-ruby.svg)](https://badge.fury.io/rb/ebay-api-ruby)
 
 A modern Ruby gem for the eBay REST APIs. Supports the Browse API, Finding API, and Taxonomy API with OAuth 2.0 authentication.
 
