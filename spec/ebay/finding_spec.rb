@@ -66,6 +66,40 @@ RSpec.describe Ebay::Finding do
     end
   end
 
+  describe "deprecation warnings" do
+    it "warns when calling find_items_by_keywords" do
+      stub_request(:get, finding_url)
+        .with(query: hash_including("OPERATION-NAME" => "findItemsByKeywords"))
+        .to_return(status: 200, body: '{}', headers: { 'Content-Type' => 'application/json' })
+
+      expect { finding.find_items_by_keywords("test") }.to output(/DEPRECATION.*Browse#search/).to_stderr
+    end
+
+    it "warns when calling find_completed_items" do
+      stub_request(:get, finding_url)
+        .with(query: hash_including("OPERATION-NAME" => "findCompletedItems"))
+        .to_return(status: 200, body: '{}', headers: { 'Content-Type' => 'application/json' })
+
+      expect { finding.find_completed_items("test") }.to output(/DEPRECATION.*MarketplaceInsights#search/).to_stderr
+    end
+
+    it "warns when calling find_items_advanced" do
+      stub_request(:get, finding_url)
+        .with(query: hash_including("OPERATION-NAME" => "findItemsAdvanced"))
+        .to_return(status: 200, body: '{}', headers: { 'Content-Type' => 'application/json' })
+
+      expect { finding.find_items_advanced(keywords: "test") }.to output(/DEPRECATION.*Browse#search/).to_stderr
+    end
+
+    it "warns when calling find_items_by_category" do
+      stub_request(:get, finding_url)
+        .with(query: hash_including("OPERATION-NAME" => "findItemsByCategory"))
+        .to_return(status: 200, body: '{}', headers: { 'Content-Type' => 'application/json' })
+
+      expect { finding.find_items_by_category("9355") }.to output(/DEPRECATION.*Browse#search_by_category/).to_stderr
+    end
+  end
+
   describe "error handling" do
     it "raises APIError on failure" do
       stub_request(:get, finding_url)

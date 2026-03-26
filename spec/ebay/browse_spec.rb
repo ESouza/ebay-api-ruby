@@ -48,6 +48,27 @@ RSpec.describe Ebay::Browse do
     end
   end
 
+  describe "#search_by_category" do
+    it "searches items by category" do
+      stub_request(:get, "https://api.ebay.com/buy/browse/v1/item_summary/search")
+        .with(query: hash_including(category_ids: "9355"))
+        .to_return(status: 200, body: '{"itemSummaries": []}', headers: { 'Content-Type' => 'application/json' })
+
+      result = browse.search_by_category("9355")
+      expect(result).to eq("itemSummaries" => [])
+    end
+
+    it "passes additional params" do
+      stub_request(:get, "https://api.ebay.com/buy/browse/v1/item_summary/search")
+        .with(query: hash_including(category_ids: "9355", limit: "5"))
+        .to_return(status: 200, body: '{"itemSummaries": []}', headers: { 'Content-Type' => 'application/json' })
+
+      browse.search_by_category("9355", limit: "5")
+      expect(WebMock).to have_requested(:get, "https://api.ebay.com/buy/browse/v1/item_summary/search")
+        .with(query: hash_including(category_ids: "9355", limit: "5"))
+    end
+  end
+
   describe "#search_by_image" do
     it "searches by image" do
       stub_request(:post, "https://api.ebay.com/buy/browse/v1/item_summary/search_by_image")

@@ -16,6 +16,10 @@ module Ebay
       client.get("/buy/browse/v1/item/get_items_by_item_group", item_group_id: item_group_id)
     end
 
+    def search_by_category(category_ids, **params)
+      client.get("/buy/browse/v1/item_summary/search", { category_ids: category_ids }.merge(params))
+    end
+
     def search_by_image(image_base64, **params)
       client.post("/buy/browse/v1/item_summary/search_by_image", { image: image_base64 }.merge(params))
     end

@@ -32,8 +32,9 @@ RSpec.configure do |config|
     Ebay.configure do |c|
       c.client_id = "test_client_id"
       c.client_secret = "test_client_secret"
-      c.app_id = "test_app_id"
     end
+    # Set app_id directly to avoid deprecation warning noise in test output
+    Ebay.configuration.instance_variable_set(:@app_id, "test_app_id")
   end
 
   config.after(:each) do
