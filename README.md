@@ -1,6 +1,8 @@
 # ebay-api-ruby
 
-A modern Ruby gem for the eBay REST APIs. Supports the Browse API, Finding API, and Taxonomy API with OAuth 2.0 authentication.
+A modern Ruby gem for the eBay REST APIs. Supports the Browse API, Marketplace Insights API, and Taxonomy API with OAuth 2.0 authentication.
+
+> **Deprecation Notice:** The eBay Finding API has been shut down. All `Ebay::Finding` methods now emit deprecation warnings and will be removed in v1.0.0. See [Migration Guide](#migrating-from-the-finding-api) below.
 
 ## Installation
 
@@ -30,7 +32,6 @@ require 'ebay'
 Ebay.configure do |config|
   config.client_id = ENV['EBAY_CLIENT_ID']
   config.client_secret = ENV['EBAY_CLIENT_SECRET']
-  config.app_id = ENV['EBAY_APP_ID']           # Optional, defaults to client_id for Finding API
   config.marketplace_id = 'EBAY_US'             # Default
   config.timeout = 30                            # Default
 end
@@ -67,29 +68,33 @@ item = browse.get_item("v1|123456789|0")
 # Get items by group
 items = browse.get_items_by_item_group("group123")
 
+# Search by category (no keywords required)
+results = browse.search_by_category("9355", limit: 10)
+
 # Search by image
 results = browse.search_by_image(Base64.encode64(File.read("watch.jpg")))
 ```
 
-### Finding API
+### Marketplace Insights API
 
-Search active and completed/sold listings. Uses the legacy Finding Service (no OAuth required, just app_id).
+Search sold/completed items for price history and market data.
 
 ```ruby
-finding = Ebay::Finding.new
+insights = Ebay::MarketplaceInsights.new
 
-# Search by keywords
-results = finding.find_items_by_keywords("macbook pro m3")
+# Search sold items
+sold = insights.search(q: "pokemon base set charizard")
+sold['itemSales'].each do |item|
+  puts "#{item['title']} - sold for #{item['lastSoldPrice']['value']}"
+end
 
-# Find completed/sold items (great for price history)
-sold = finding.find_completed_items("pokemon base set charizard")
-
-# Advanced search with filters
-results = finding.find_items_advanced(keywords: "nike jordan", categoryId: "93427")
-
-# Search by category
-results = finding.find_items_by_category("9355")
+# With filters
+sold = insights.search(q: "vintage rolex", category_ids: "31387", limit: 20)
 ```
+
+### Finding API (Deprecated)
+
+> **The Finding API has been shut down by eBay.** All methods emit deprecation warnings. Use Browse and Marketplace Insights APIs instead. See [Migration Guide](#migrating-from-the-finding-api).
 
 ### Taxonomy API
 
@@ -143,6 +148,22 @@ rescue Ebay::ConfigurationError => e
   puts "Config error: #{e.message}"
 end
 ```
+
+## Migrating from the Finding API
+
+The eBay Finding API has been shut down. Here's how to migrate to the replacement APIs:
+
+| Finding (old) | Replacement (new) |
+|---|---|
+| `finding.find_items_by_keywords("query")` | `browse.search(q: "query")` |
+| `finding.find_completed_items("query")` | `insights.search(q: "query")` |
+| `finding.find_items_by_category("9355")` | `browse.search_by_category("9355")` |
+| `finding.find_items_advanced(keywords: "q", categoryId: "9355")` | `browse.search(q: "q", category_ids: "9355")` |
+
+**Key differences:**
+- **Auth:** No more `app_id` — all APIs use OAuth 2.0 (`client_id` + `client_secret`)
+- **Response format:** Clean REST JSON instead of the old nested XML-style format
+- **Filters:** Browse API uses a `filter` parameter (e.g., `filter: "price:[10..50],priceCurrency:USD"`) instead of Finding's `itemFilter` syntax
 
 ## Development
 

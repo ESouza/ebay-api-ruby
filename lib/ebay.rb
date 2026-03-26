@@ -11,6 +11,7 @@ require_relative 'ebay/client'
 require_relative 'ebay/base'
 require_relative 'ebay/browse'
 require_relative 'ebay/finding'
+require_relative 'ebay/marketplace_insights'
 require_relative 'ebay/taxonomy'
 
 module Ebay
