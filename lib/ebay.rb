@@ -23,6 +23,8 @@ module Ebay
     end
 
     def client
+      raise ConfigurationError, "Call Ebay.configure before using Ebay.client" unless configuration&.valid?
+
       @client ||= Client.new(configuration)
     end
 
