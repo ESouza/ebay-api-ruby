@@ -82,7 +82,8 @@ module Ebay
       {
         'Authorization' => "Bearer #{@access_token}",
         'Content-Type' => 'application/json',
-        'Accept' => 'application/json'
+        'Accept' => 'application/json',
+        'X-EBAY-C-MARKETPLACE-ID' => configuration.marketplace_id
       }
     end
 

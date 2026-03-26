@@ -61,6 +61,15 @@ RSpec.describe Ebay::Client do
       client.get("/test")
       expect(WebMock).to have_requested(:post, "https://api.ebay.com/identity/v1/oauth2/token").once
     end
+
+    it "sends marketplace ID header" do
+      stub_request(:get, "https://api.ebay.com/test")
+        .to_return(status: 200, body: '{}', headers: { 'Content-Type' => 'application/json' })
+
+      client.get("/test")
+      expect(WebMock).to have_requested(:get, "https://api.ebay.com/test")
+        .with(headers: { 'X-EBAY-C-MARKETPLACE-ID' => 'EBAY_US' })
+    end
   end
 
   describe "#post" do
