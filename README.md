@@ -1,4 +1,4 @@
-# ebay-api
+# ebay-api-ruby
 
 A modern Ruby gem for the eBay REST APIs. Supports the Browse API, Finding API, and Taxonomy API with OAuth 2.0 authentication.
 
@@ -7,7 +7,7 @@ A modern Ruby gem for the eBay REST APIs. Supports the Browse API, Finding API, 
 Add this line to your application's Gemfile:
 
 ```ruby
-gem 'ebay-api'
+gem 'ebay-api-ruby'
 ```
 
 And then execute:
@@ -19,7 +19,7 @@ bundle install
 Or install it yourself:
 
 ```bash
-gem install ebay-api
+gem install ebay-api-ruby
 ```
 
 ## Configuration
@@ -147,15 +147,15 @@ end
 ## Development
 
 ```bash
-git clone https://github.com/esouza/ebay-api.git
-cd ebay-api
+git clone https://github.com/esouza/ebay-api-ruby.git
+cd ebay-api-ruby
 bundle install
 bundle exec rspec
 ```
 
 ## Contributing
 
-Bug reports and pull requests are welcome on GitHub at https://github.com/esouza/ebay-api. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Bug reports and pull requests are welcome on GitHub at https://github.com/esouza/ebay-api-ruby. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
